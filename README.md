@@ -21,15 +21,3 @@
 1. Manufacturing ← Operations ← Manufacturing Orders.
 2. في السطر اللي حالته Confirmed أو In Progress اضغط **Quick Production**.
 3. اكتب الكمية، واختار اللوط/السيريال لو مطلوب، وزوّد الإتلاف لو فيه.
-4. **Record Production**.
-
-## التركيب
-
-1. غيّر اسم `mrp_quick_production.zip.txt` لـ `.zip` وفك الضغط في مجلد الـ addons.
-2. Apps ← Update Apps List ← "Manufacturing Quick Production" ← Install.
-3. بيعتمد على `mrp` بس (من غير أي حاجة Enterprise).
-
-## المتطلبات
-
-- Odoo 19.
-- موديول `mrp` (و`stock` بيجي معاه).
