@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mrp_production_tree_view_quick_production" model="ir.ui.view">
+        <field name="name">mrp.production.list.quick.production</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="before">
+                <button name="action_open_quick_production" type="object"
+                        string="Quick Production" icon="fa-cogs"
+                        invisible="state not in ('confirmed', 'progress', 'to_close')"
+                        help="Record the produced quantity and the scrap without opening the order"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

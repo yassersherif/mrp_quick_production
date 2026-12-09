@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mrp_quick_production_user,mrp.quick.production.user,model_mrp_quick_production,mrp.group_mrp_user,1,1,1,1
+access_mrp_quick_production_line_user,mrp.quick.production.line.user,model_mrp_quick_production_line,mrp.group_mrp_user,1,1,1,1
+access_mrp_quick_production_scrap_user,mrp.quick.production.scrap.user,model_mrp_quick_production_scrap,mrp.group_mrp_user,1,1,1,1
+access_mrp_quick_production_manager,mrp.quick.production.manager,model_mrp_quick_production,mrp.group_mrp_manager,1,1,1,1
+access_mrp_quick_production_line_manager,mrp.quick.production.line.manager,model_mrp_quick_production_line,mrp.group_mrp_manager,1,1,1,1
+access_mrp_quick_production_scrap_manager,mrp.quick.production.scrap.manager,model_mrp_quick_production_scrap,mrp.group_mrp_manager,1,1,1,1

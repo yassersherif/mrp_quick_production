@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mrp_quick_production_form_view" model="ir.ui.view">
+        <field name="name">mrp.quick.production.form</field>
+        <field name="model">mrp.quick.production</field>
+        <field name="arch" type="xml">
+            <form string="Quick Production">
+                <field name="product_tracking" invisible="1"/>
+                <group>
+                    <group string="Manufacturing Order">
+                        <field name="mrp_production_id" readonly="1" options="{'no_open': True}"/>
+                        <field name="product_id" options="{'no_open': True}"/>
+                        <field name="product_qty"/>
+                        <field name="qty_produced" invisible="qty_produced == 0"/>
+                        <field name="remaining_qty"/>
+                    </group>
+                    <group string="Production">
+                        <label for="qty_producing" string="Produce Now"/>
+                        <div class="o_row">
+                            <field name="qty_producing" readonly="product_tracking == 'serial'" class="oe_inline"/>
+                            <field name="product_uom_id" class="oe_inline" options="{'no_open': True}"/>
+                        </div>
+                        <field name="lot_producing_ids" widget="many2many_tags"
+                               invisible="product_tracking == 'none'"
+                               domain="[('product_id', '=', product_id)]"
+                               context="{'default_product_id': product_id}"/>
+                        <field name="remaining_after" invisible="remaining_after &lt;= 0"/>
+                        <field name="create_backorder" invisible="remaining_after &lt;= 0"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Components to Consume" name="components">
+                        <field name="consumption_line_ids" readonly="1">
+                            <list>
+                                <field name="product_id"/>
+                                <field name="demand_qty"/>
+                                <field name="qty_to_consume"/>
+                                <field name="product_uom_id" options="{'no_open': True}"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page string="Scrap" name="scrap">
+                        <field name="scrap_line_ids">
+                            <list editable="bottom">
+                                <field name="allowed_product_ids" column_invisible="True"/>
+                                <field name="product_id" options="{'no_open': True, 'no_create': True}"/>
+                                <field name="scrap_qty"/>
+                                <field name="product_uom_id" options="{'no_open': True, 'no_create': True}"/>
+                                <field name="lot_id" options="{'no_create': True}"/>
+                                <field name="reason"/>
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+                <footer>
+                    <button name="action_confirm" string="Record Production" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>
